@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Wurkify theme tokens */
+:root {
+  --background: #F7FAFC; /* light background */
+  --foreground: #0f172a; /* slate-900 */
+  --primary: #5A67D8;   /* indigo-600 */
+  --accent: #48BB78;    /* green-400 */
+  --muted: #eef2f7;     /* soft ui surface */
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --sidebar: #ffffff;
+}
+
+/* Tailwind v4 inline theme mapping */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-sidebar: var(--sidebar);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Dark theme (manual toggle) */
+:root[data-theme='dark'] {
+  --background: #0b1220;
+  --foreground: #e5e7eb;
+  --primary: #5A67D8; /* keep brand color */
+  --accent: #48BB78;
+  --muted: #0f172a;
+  --card: #0f172a;
+  --border: #1f2937;
+  --sidebar: #0f172a;
+}
+
+/* Dark theme (system) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b1220;
+    --foreground: #e5e7eb;
+    --primary: #5A67D8;
+    --accent: #48BB78;
+    --muted: #0f172a;
+    --card: #0f172a;
+    --border: #1f2937;
+    --sidebar: #0f172a;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Utility helpers */
+.card {
+  @apply bg-card border border-border rounded-xl shadow-sm;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-md bg-primary text-white px-3 py-2 text-sm font-medium hover:opacity-90 transition;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-md border border-border bg-transparent text-foreground px-3 py-2 text-sm hover:bg-muted transition;
+}
